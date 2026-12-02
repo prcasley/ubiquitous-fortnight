@@ -26,7 +26,13 @@
     if(card.querySelector(':scope > .parcel-row')||!card.querySelector(':scope > .executive-facts'))return;
     const row=node('button',null,'parcel-row');row.type='button';
     row.append(node('strong',null,'parcel-row-line parcel-row-title'),node('span',null,'parcel-row-line parcel-row-glance'),node('span',null,'parcel-row-line parcel-row-lead'),node('span','Details','parcel-row-toggle'));
-    row.addEventListener('click',()=>setOpen(card,card.dataset.collapsed!=='false'));
+    row.addEventListener('click',()=>{
+      const open=card.dataset.collapsed!=='false';setOpen(card,open);
+      // Opening a row also selects that parcel, so the map highlights it and the "Property & contacts" panel fills in.
+      // Rows from an earlier search are left alone: their parcels are no longer the current results.
+      const bridge=window.PublicRadarBridge,key=card.dataset.parcelKey;
+      if(open&&key&&bridge?.focusParcel&&!card.closest('.previous-search')&&bridge.getResults?.().some(r=>r.key===key)&&bridge.getSelected?.()?.key!==key)bridge.focusParcel(key);
+    });
     card.prepend(row);setOpen(card,false);paint(card);
     new MutationObserver(()=>paint(card)).observe(card.querySelector(':scope > .executive-facts'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-tier','href']});
   }

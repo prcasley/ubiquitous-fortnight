@@ -316,7 +316,7 @@
    }
    if(n.zip){
     const c=(await geocode(n.zip,fetcher)).find(c=>c.attributes?.Addr_type==='Postal'&&Number(c.score)>=90);
-    if(c&&['NJ','FL','PA'].includes(c.attributes.RegionAbbr)){const place=c.attributes.City+', '+c.attributes.RegionAbbr;out.text=out.text.replace(new RegExp('\\b(?:in|near|around|at|zip(?: code)?)?\\s*'+n.zip+'(?:-\\d{4})?\\b'),' in '+place).replace(/\s+/g,' ').trim();if(!COMMAND.test(out.text))out.text='Find '+out.text;out.notes.push('ZIP '+n.zip+' is '+place+'; searching around '+c.attributes.City+'.');}
+    if(c&&['NJ','FL','PA'].includes(c.attributes.RegionAbbr)){const place=c.attributes.City+', '+c.attributes.RegionAbbr;/* "in ZIP 08817", "near zip code 08817" and a bare ZIP all become one "in <place>"; a preposition is never left doubled. */out.text=out.text.replace(new RegExp('\\b(?:(?:in|near|around|at|for)\\s+)?(?:the\\s+)?(?:zip(?:\\s*code)?\\s*)?'+n.zip+'(?:-\\d{4})?\\b','i'),' in '+place).replace(/\b(in|near|around|at)\s+\1\b/gi,'$1').replace(/\s+/g,' ').trim();if(!COMMAND.test(out.text))out.text='Find '+out.text;out.notes.push('ZIP '+n.zip+' is '+place+'; searching around '+c.attributes.City+'.');}
     else if(c)out.answer='ZIP '+n.zip+' is in '+c.attributes.RegionAbbr+'. Radar\'s parcel sources cover New Jersey, Florida (Palm Beach, Broward, Miami-Dade, Martin/St. Lucie) and Lehigh/Northampton counties in Pennsylvania.';
     else out.answer='I could not match ZIP '+n.zip+'. Try the town name instead.';
    }

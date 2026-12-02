@@ -104,6 +104,7 @@ test('resolver: PCN, block/lot, ZIP and coordinates use exact matches and refuse
  assert.match(r.answer,/matched 2 parcels/);
  r=await P.resolve(n('industrial in 08817'),{fetcher:fakeFetch([[geo,{candidates:[{score:100,attributes:{Addr_type:'Postal',City:'Edison',RegionAbbr:'NJ'}}]}]])});
  assert.equal(r.text,'Find industrial in Edison, NJ');
+ for(const q of ['industrial properties in zip 08817','industrial properties in ZIP code 08817','industrial properties near zip 08817','industrial properties in the 08817','industrial properties 08817']){r=await P.resolve(n(q),{fetcher:fakeFetch([[geo,{candidates:[{score:100,attributes:{Addr_type:'Postal',City:'Edison',RegionAbbr:'NJ'}}]}]])});assert.match(r.text,/industrial properties in Edison, NJ$/,q+' -> '+r.text);assert.doesNotMatch(r.text,/\b(in|near)\s+(in|near)\b|zip/i,q+' -> '+r.text);}
  r=await P.resolve(n('industrial in 10001'),{fetcher:fakeFetch([[geo,{candidates:[{score:100,attributes:{Addr_type:'Postal',City:'New York',RegionAbbr:'NY'}}]}]])});
  assert.match(r.answer,/ZIP 10001 is in NY/);
  r=await P.resolve(n('26.68012, -80.17173'),{fetcher:fakeFetch([[pbc,{features:[feature({SITE_ADDR_STR:'7777 SOUTHERN BLVD',MUNICIPALITY:'WEST PALM BEACH'})]}]])});
