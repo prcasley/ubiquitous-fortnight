@@ -30,6 +30,7 @@ jobs:
         run: python scripts/live-nj-oz-stress.py
         env:
           RADAR_USE_MANAGED_CHROMIUM: '1'
+          RADAR_VAULT_PASSPHRASE: ${{ secrets.RADAR_VAULT_PASSPHRASE }}
       - name: Save live diagnostic results
         if: always()
         uses: actions/upload-artifact@v4

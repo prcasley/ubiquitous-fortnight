@@ -64,6 +64,15 @@ def run(url, only=None):
             page = ctx.new_page(); errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(url, wait_until='networkidle', timeout=90000); page.wait_for_timeout(1500)
+            # The published site opens only with the vault passphrase. It comes from the environment (a repository
+            # secret in CI) and is never written here. Without it there is nothing to test, so the run is skipped.
+            if page.evaluate("document.documentElement.hasAttribute('data-radar-locked')"):
+                code = os.environ.get('RADAR_VAULT_PASSPHRASE', '')
+                if not code:
+                    print('SKIPPED: the site is locked and RADAR_VAULT_PASSPHRASE is not set (add it as a repository secret).')
+                    browser.close(); return []
+                page.fill('#accessPassword', code); page.click('#accessForm button')
+                page.wait_for_function("!document.documentElement.hasAttribute('data-radar-locked')", timeout=30000); page.wait_for_timeout(1500)
             status, detail = 'PASS', []
             for message, must_any, must_not in turns:
                 idle(page)
