@@ -10,7 +10,7 @@ No provider/model names appear in the executive UI. Static-only hosting disables
 
 ## Hosted test deployment
 
-[Deploy the backend on Render](https://render.com/deploy?repo=https://github.com/prcasley/ubiquitous-fortnight).
+[Deploy the backend on Render](https://render.com/deploy?repo=https://github.com/prcasley/capital-radar).
 
 This requires a Render account and access to the repository. The checked-in `render.yaml` selects a free test service, builds the app and runs the authenticated backend. The deployment link is an account/setup entry point, not a live application URL. No Render deployment has been created from this cloud task.
 

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = json.loads((ROOT / 'tests/data/nj-oz-release-20261029.json').read_text())
 ANNOUNCEMENT = BASELINE['announcement']
 PATTERN = re.compile(r'2026_Opportunity_Zone_2_0_Nominations')
-DEFAULT_URL = 'https://prcasley.github.io/ubiquitous-fortnight/'
+DEFAULT_URL = 'https://prcasley.github.io/capital-radar/'
 
 
 class EnvironmentBlocked(RuntimeError):
