@@ -1,6 +1,6 @@
 # Capital Radar
 
-A map-first property research workspace using public GIS in New Jersey, selected Florida counties, and prepared Lehigh/Northampton PA county adapters. PA live service verification remains pending because the execution environment blocks those county hosts. Open the [GitHub Pages app](https://prcasley.github.io/ubiquitous-fortnight/). Public services can be incomplete or unavailable; assessment records do not establish title, zoning approval or availability for sale.
+A map-first property research workspace using public GIS in New Jersey, selected Florida counties, and prepared Lehigh/Northampton PA county adapters. PA live service verification remains pending because the execution environment blocks those county hosts. Open the [GitHub Pages app](https://prcasley.github.io/capital-radar/). Public services can be incomplete or unavailable; assessment records do not establish title, zoning approval or availability for sale.
 
 ## Available now
 

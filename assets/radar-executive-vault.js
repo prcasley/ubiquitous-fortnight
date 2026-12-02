@@ -1,7 +1,7 @@
 /**
  * assets/radar-executive-vault.js (from Argon's executiveVaultAuth.js)
  * Zero-Backend AES-256-GCM Client-Side Executive Vault Authentication & Decryption Module
- * for Capital Radar (`https://prcasley.github.io/ubiquitous-fortnight/?v=owner1`).
+ * for Capital Radar (`https://prcasley.github.io/capital-radar/?v=owner1`).
  *
  * Reference Blueprint:
  *   https://docs.google.com/document/d/1OgCA9Ceciqls80gmMRw5NvtgVGYfYNt0Jal3ebrSjjE/edit?usp=drivesdk&ouid=116023042542475839899
