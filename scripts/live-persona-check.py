@@ -109,7 +109,7 @@ def idle(page, timeout=150):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--url', default='https://prcasley.github.io/ubiquitous-fortnight/')
+    parser.add_argument('--url', default='https://prcasley.github.io/capital-radar/')
     parser.add_argument('--only')
     args = parser.parse_args()
     results = run(args.url, args.only)

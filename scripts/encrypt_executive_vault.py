@@ -7,11 +7,11 @@ Reference Blueprint:
   Capital Radar — Master Upgrade Blueprint:
   https://docs.google.com/document/d/1OgCA9Ceciqls80gmMRw5NvtgVGYfYNt0Jal3ebrSjjE/edit?usp=drivesdk&ouid=116023042542475839899
 Live Site:
-  https://prcasley.github.io/ubiquitous-fortnight/?v=owner1
+  https://prcasley.github.io/capital-radar/?v=owner1
 
 Encrypts unredacted NJ/FL/PA owner, human officer, direct phone, and email records
 into `assets/data/executive-vault.enc` using PBKDF2-HMAC-SHA256 (600,000 iterations)
-and AES-256-GCM so the public GitHub Pages repository (`prcasley/ubiquitous-fortnight`)
+and AES-256-GCM so the public GitHub Pages repository (`prcasley/capital-radar`)
 never stores a plaintext passphrase or unredacted personal contact data.
 
 Usage:
@@ -130,7 +130,7 @@ def build_seed_contacts() -> dict[str, Any]:
                 "phones": ["732-442-4630", "732-496-5769"],
                 "emails": ["jerry@transwaysmotor.com"],
                 "sourceUrls": [
-                    "https://prcasley.github.io/ubiquitous-fortnight/?v=owner1",
+                    "https://prcasley.github.io/capital-radar/?v=owner1",
                     "https://docs.google.com/document/d/1OgCA9Ceciqls80gmMRw5NvtgVGYfYNt0Jal3ebrSjjE/edit?usp=drivesdk&ouid=116023042542475839899",
                 ],
             },
