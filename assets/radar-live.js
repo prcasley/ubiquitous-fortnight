@@ -384,7 +384,7 @@
       if(currentScan!==scanId)return;
       scanComplete=false;scanState=controller.signal.aborted?"cancelled":records.length?"partial":"failed";
       if(controller.signal.aborted) status("Search cancelled.","warning");
-      else {status((records.length?'Showing '+records.length+' retrieved parcels; the source stopped before the search finished.':'The parcel source could not complete this search. Try again or review recovered map data.')+' More properties may exist.','warning');const detail=document.createElement('details'),summary=document.createElement('summary'),message=document.createElement('p');summary.textContent='Source details';message.textContent=errText(e);detail.append(summary,message);$('statusText').append(detail);}
+      else {status((records.length?'Showing '+records.length+' retrieved parcels; the source stopped before the search finished.':'The parcel source could not complete this search. Try again or review recovered map data.')+' More properties may exist.','warning');const detail=document.createElement('details'),summary=document.createElement('summary'),message=document.createElement('p');summary.textContent='Source details';message.textContent=errText(e);detail.className='status-source-details';detail.append(summary,message);$('statusText').append(' ',detail);}
     } finally {request.signal?.removeEventListener('abort',abortRequested);if(currentScan===scanId){scannerBusy=false;if(records.length)renderResults();$("scanButton").disabled=false;$("scanButton").textContent="Scan public parcels";scanAbort=null;document.dispatchEvent(new CustomEvent("radar:scan-state",{detail:{state:scanState,scanId}}));}}
   }
   function currentFilters(){

@@ -30,7 +30,7 @@
  }
  function render(host,record,footer){
   host.replaceChildren();
-  const state=node('p'),list=node('div'),research=node('div');
+  const state=node('p'),list=node('div'),research=node('div');research.className='contact-research-links';
   state.setAttribute('role','status');
   const evidence=node('div');evidence.className='live-contact-sources';(footer||host).append(evidence);
   let reviewed=[],result=cache.get(record.key),problem='';
@@ -66,7 +66,7 @@
     seen.add(key);
     const date=V().filingAge(lead.filingDate).date;
     const box=node('div');
-    box.append(link(lead.company,url),node('p',lead.reason+(date?' · filed '+date:'')+' · verify before outreach'));
+    box.append(link(lead.company,url),node('p',lead.reason+(date?' · filed '+date:'')+' · verify before outreach'));box.lastChild.className='contact-lead-note';
     research.append(box);
    }
    if(state.textContent&&record.state==='NJ'){
