@@ -199,3 +199,26 @@ body.radar-v34 .oz-legend p{display:grid;grid-template-columns:14px minmax(0,1fr
 body.radar-v34 .oz-legend p small{grid-column:2;margin:0;text-align:left;max-width:none;font-size:12.5px}
 body.radar-v34 .oz-legend p:last-child{display:block;font-size:12.5px}
 body.radar-v34 .oz-legend .oz-swatch{margin-top:3px}
+
+/* Dec 3 QA, third pass */
+body.radar-v34 .map-banner{background:#0f172a!important;color:#e2e8f0!important;border:1px solid #24364a!important}
+body.radar-v34 .v34-table-wrap table{table-layout:fixed;width:100%}
+body.radar-v34 .v34-table-wrap th,body.radar-v34 .v34-table-wrap td{overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+body.radar-v34 .v34-table-wrap td button{white-space:normal;text-align:left;width:100%;overflow-wrap:anywhere}
+.center-pin-label{background:#0f172a;color:#fff;border:1px solid #f97316;font-weight:700;box-shadow:none}
+.center-pin-label::before{display:none}
+#setSearchCenter[aria-pressed="true"],#identifyParcel[aria-pressed="true"]{background:#2dd4bf!important;color:#06231f!important}
+/* Opened property fits one screen in the simple view: key facts first, source links on one line, no spare headings. */
+body[data-radar-mode="simple"] #details{position:relative}
+body[data-radar-mode="simple"] #details .executive-facts{display:flex;flex-direction:column;gap:8px}
+body[data-radar-mode="simple"] #details .executive-facts>*{margin-top:0;margin-bottom:0}
+body[data-radar-mode="simple"] #details .executive-card-heading{order:0;padding-right:44px}
+body[data-radar-mode="simple"] #details .executive-glance{order:1;font-weight:700}
+body[data-radar-mode="simple"] #details .executive-identity{order:2;padding:10px 12px}
+body[data-radar-mode="simple"] #details .executive-identity>*{margin:2px 0}
+body[data-radar-mode="simple"] #details .executive-facts>:not(.executive-card-heading):not(.executive-glance):not(.executive-identity){order:3}
+body[data-radar-mode="simple"] #details .detail-heading{position:absolute;top:0;right:0;margin:0;padding:0;border:0;min-height:0}
+body[data-radar-mode="simple"] #details .detail-heading .eyebrow{display:none}
+body[data-radar-mode="simple"] #details .detail-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+body[data-radar-mode="simple"] #details .detail-actions>a,body[data-radar-mode="simple"] #details .detail-actions>button{flex:1 1 auto;min-height:40px;padding:6px 10px;margin:0;font-size:.92em;text-align:center}
+body[data-radar-mode="simple"] #details>.v34-star,body[data-radar-mode="simple"] #details>#assembleSelect{min-height:40px;padding:6px 12px;margin:6px 6px 0 0}

@@ -65,7 +65,7 @@
   function traceMap(op,detail={}){mapTrace.push({op,at:Date.now(),zoom:map?.getZoom(),selected:selectedId,scanId,...detail});if(mapTrace.length>80)mapTrace.shift();}
   let records = [], filtered = [], sourceState = "NJ", sourceCenter = {lat:40.527,lon:-74.363};
   let yearUnknown=new Map(),yearFilter=null;
-  let quarantined=new Map(),inspected=null,searchAnchor={lat:40.527,lon:-74.363},centerMode=false,clickTimer=null;
+  let quarantined=new Map(),inspected=null,searchAnchor={lat:40.527,lon:-74.363},centerMode=false,clickTimer=null,centerPin=null;
   const preparedPA=new Map();let sourceReports=[];let receivedSourceCount=0,expectedSourceCount=null;
   let countResult = null, sourceTime = null, selectedId = null, scanAbort = null, scannerBusy = false;
   let scanComplete=false, scanState="idle", scanId=0, activeSource=null, searchSnapshot=null;
@@ -642,8 +642,8 @@
     }
     setBasemap();layers=L.layerGroup().addTo(map);
     map.on("dblclick",()=>clearTimeout(clickTimer));
-    map.on("click",e=>{if(!centerMode||e.originalEvent?.detail>1)return;clearTimeout(clickTimer);clickTimer=setTimeout(()=>{if(!centerMode)return;searchAnchor={lat:e.latlng.lat,lon:e.latlng.lng};map.panTo(e.latlng);window.PublicRadarBridge.cancelCenterSelection();document.dispatchEvent(new CustomEvent("radar:center-selected"));status("Search center set explicitly. Existing results retain their original search area until you scan again.","info");},450);});
-    $("setSearchCenter").addEventListener('click',()=>{centerMode=!centerMode;if(centerMode&&$("identifyParcel").getAttribute('aria-pressed')==='true')$("identifyParcel").click();$("setSearchCenter").setAttribute('aria-pressed',String(centerMode));$("setSearchCenter").textContent=centerMode?'Tap map to set center · ON':'Set search center';});
+    map.on("click",e=>{if(!centerMode||e.originalEvent?.detail>1)return;clearTimeout(clickTimer);clickTimer=setTimeout(()=>{if(!centerMode)return;searchAnchor={lat:e.latlng.lat,lon:e.latlng.lng};map.panTo(e.latlng);if(centerPin)centerPin.remove();centerPin=L.circleMarker(e.latlng,{radius:9,color:"#ffffff",weight:3,fillColor:"#f97316",fillOpacity:1,interactive:false}).addTo(map);centerPin.bindTooltip("Search center",{permanent:true,direction:"top",offset:[0,-10],className:"center-pin-label"});window.PublicRadarBridge.cancelCenterSelection();document.dispatchEvent(new CustomEvent("radar:center-selected"));status("Search center set explicitly. Existing results retain their original search area until you scan again.","info");},450);});
+    $("setSearchCenter").addEventListener('click',()=>{centerMode=!centerMode;if(centerMode&&$("identifyParcel").getAttribute('aria-pressed')==='true')$("identifyParcel").click();$("setSearchCenter").setAttribute('aria-pressed',String(centerMode));$("setSearchCenter").textContent=centerMode?'Tap the map…':'Set search center';});
     $("basemap").addEventListener("change",setBasemap);
     $("fitResults").addEventListener("click",()=>{
       if(!records.length)return;
