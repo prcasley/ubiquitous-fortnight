@@ -134,6 +134,7 @@
    const provider=b.getSource(state,lat,lng),uri=provider?.url;if(provider?.browserAvailable===false){note(provider.unavailableReason,'warning');return;}if(!uri){note("No public parcel service is available for this state.");return;}
    if(state==="PA"&&!provider.mappings){note("Run a PA parcel scan first to verify this county source schema before identifying a parcel.","warning");return;}
    const countyFL=(state==="FL"||state==="PA")&&provider.geometry==="polygon";
+   note("Looking up the parcel at that point…");m.getContainer().classList.add("identify-busy");setTimeout(()=>m.getContainer().classList.remove("identify-busy"),26000);
    const field=provider.fields;
    const span=countyFL?.0001:state==="FL"?.0007:.00002;
    const env={xmin:lng-span,ymin:lat-span,xmax:lng+span,ymax:lat+span,spatialReference:{wkid:4326}};
@@ -169,7 +170,7 @@
    }catch(e){
      if(ctrl.signal.aborted||snapshotId!==b.getMeta().scanId)return;
      note("Parcel identification unavailable: "+String(e?.message||e)+". No parcel identity was guessed.","warning");
-   }finally{if(identifyRequest===ctrl)identifyRequest=null;clearTimeout(timer);}
+   }finally{if(identifyRequest===ctrl)identifyRequest=null;clearTimeout(timer);m.getContainer().classList.remove('identify-busy');}
  }
  function init(){
    const m=map();if(!m||!window.L)return;legend();document.addEventListener('radar:inventory-scope',()=>applyNJComparison());
