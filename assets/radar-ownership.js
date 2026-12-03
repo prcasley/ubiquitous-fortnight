@@ -88,7 +88,7 @@
     try{const data=JSON.parse(localStorage.getItem(key));if(data?.version===1&&data.observations&&data.dossiers)store=data;}catch{message('Stored ownership research could not be read; existing storage was left intact.');}
     render();
     const hydrate=()=>bridge().restoreOwnerObservations(store.observations);
-    document.addEventListener('radar:scan-complete',hydrate);
+    document.addEventListener('radar:scan-complete',()=>{/* A new result list starts with nothing selected, so no earlier company stays on screen. */if(!bridge().getSelected?.()){activeCompany=null;const d=$('ownerDossier');if(d)d.textContent='';}hydrate();});
     document.addEventListener('radar:scan-state',e=>{if(e.detail.state==='partial')hydrate();});
     document.addEventListener('radar:parcel-selected',e=>{chosen=e.detail.key;const record=bridge().getRecord(chosen);if(record)attachLookup(record);$('researchSelectedOwner').disabled=false;});
     document.addEventListener('radar:scan-state',e=>{if(e.detail.state==='idle'){chosen=null;$('researchSelectedOwner').disabled=true;controller?.abort();}});

@@ -653,7 +653,7 @@
   }
   function init(){
     $("acreageComparison").addEventListener("change",()=>{$("maxAcresField").hidden=$("acreageComparison").value!=="between";});
-    initMap();$("market").addEventListener("change",e=>setMarket(e.target.value));
+    initMap();$("market").addEventListener("change",e=>setMarket(e.target.value));for(const name of ["radar:scan-complete","radar:scan-state"])document.addEventListener(name,()=>{if(sourceTime&&records.length)$("lastUpdated").textContent=sourceTime.toLocaleString();});
     $("stateSelect").addEventListener("change",e=>{status("Source changed to "+e.target.value+". Move to that state before scanning.","info");});
     $("placeForm").addEventListener("submit",e=>{e.preventDefault();findPlace();});
     $("scanButton").addEventListener("click",scan);
