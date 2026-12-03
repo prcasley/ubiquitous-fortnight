@@ -19,7 +19,7 @@ These are research leads, not verified deed owners. Owner names are withheld in 
 
 - The five ePort Logistics Center rows in Perth Amboy list the original developer and broker. Trade press reports the buildings were sold in 2017. Find the current owner before calling.
 - The 700 Jernee Mill Rd row in Sayreville lists Brennan Investment Group. Trade press reports Brennan and its partners sold the site in October 2026.
-- The "residential mailing" research categories are unverified. One of two addresses checked (1 Highland Ave, Bethlehem PA) is listed as an industrial property, not a home.
+- 17 parcels are billed to an off-site mailing address whose type is not known. They were first labelled "residential"; one checked address (1 Highland Ave, Bethlehem PA) is an industrial property, so all 17 now read "Unverified off-site mailing".
 - Six lead groups were spot-checked. About 50 of the newest leads and nearly all phone numbers were not checked. 21 new leads have no phone.
 
 This data is not loaded by the site.
