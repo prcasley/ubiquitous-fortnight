@@ -12,4 +12,4 @@ form.addEventListener('submit',async e=>{e.preventDefault();const input=document
 form.querySelector('button').disabled=false;
 function lock(){window.RadarExecutiveVault?.lockExecutiveContactVault();root.setAttribute('data-radar-locked','');gate.hidden=false;document.getElementById('accessPassword').focus();}
 function resume(){if(window.RadarExecutiveVault?.restoreVaultSession?.())show();}
-window.RadarEntry={lock};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resume);else resume();document.addEventListener('DOMContentLoaded',()=>document.getElementById('lockRadar')?.addEventListener('click',lock));})();
+window.RadarEntry={lock};/* Listening on the window runs this after every section has set itself up, so a refresh reopens in one step. */if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',resume);else resume();document.addEventListener('DOMContentLoaded',()=>document.getElementById('lockRadar')?.addEventListener('click',lock));})();
