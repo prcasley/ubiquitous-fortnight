@@ -183,7 +183,7 @@
    $("identifyParcel")?.addEventListener("click",()=>{
      activeIdentify=!activeIdentify;clearTimeout(identifyTimer);if(!activeIdentify)identifyRequest?.abort();if(activeIdentify)source().cancelCenterSelection();
      $("identifyParcel").setAttribute("aria-pressed",String(activeIdentify));
-     $("identifyParcel").textContent=activeIdentify?"Tap map to identify · ON":"Identify parcel";
+     $("identifyParcel").textContent=activeIdentify?"Identify · ON":"Identify parcel";
      note(activeIdentify?"Tap a map point. FL finds the nearest assessment centroid, while NJ checks mapped parcel polygons.":"Parcel identification turned off.");
    });
    m.on("dblclick",()=>{clearTimeout(identifyTimer);identifyRequest?.abort();});

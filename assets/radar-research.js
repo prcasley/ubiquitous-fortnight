@@ -65,7 +65,7 @@
       if(saved.parcels.length>=500&&!saved.parcels.some(r=>r.key===selected)){message('500-parcel browser limit reached. Export or remove records first.');return;}
       const item=snapshot(record),old=saved.parcels.find(x=>x.key===selected);item.note=old?.note||'';
       saved.parcels=saved.parcels.filter(x=>x.key!==selected);saved.parcels.push(item);
-      if(persist())message('Parcel snapshot saved in this browser with source and retrieval time.');
+      if(persist())message(old?'Already in saved research — snapshot refreshed, count unchanged.':'Parcel snapshot saved in this browser with source and retrieval time.');
     });
     $('saveSearch').addEventListener('click',()=>{
       const search=bridge().getSearch();if(!search||!bridge().getMeta().complete){message('Complete a scan before saving its filters.');return;}
