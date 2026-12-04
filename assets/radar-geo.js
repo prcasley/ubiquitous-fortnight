@@ -99,9 +99,9 @@
        if(overview)popup.append(document.createTextNode(' State overview uses simplified boundaries; zoom in for detail.'));layer.bindPopup(popup);staged.push(layer);
      }
      group.clearLayers();for(const layer of staged)layer.addTo(group);if(kind==='ozNJ')njComparisonLayers=staged;if(overview)overviewCache.set(cacheKey,{time:Date.now(),layers:staged});
-     note(kind==="ozFL"?polygon.length+" Florida tracts meeting OZ 2.0 eligibility per FloridaCommerce displayed. Eligibility is not nomination or certification.":kind==="ozNJ"?polygon.length+" designated New Jersey OZ 2.0 tracts displayed using the NJ DCA boundary layer. U.S. Treasury designation effective Jan 1, 2027 (SB0682).":kind==="oz2"?polygon.length+" third-party eligibility-reference tracts displayed. This is NOT Treasury certification or a designated OZ 2 list.":
-        polygon.length+" OZ 1 reference tracts displayed. Verify effective status using the official IRS tract list.","success");
-     layerStatus(kind,'On · '+polygon.length+(overview?' '+state+' overview tracts (approximate)':' detailed reference tracts displayed in this view'));
+     const tw=polygon.length===1?"tract":"tracts";note(kind==="ozFL"?polygon.length+" Florida "+tw+" meeting OZ 2.0 eligibility per FloridaCommerce displayed. Eligibility is not nomination or certification.":kind==="ozNJ"?polygon.length+" designated New Jersey OZ 2.0 "+tw+" displayed using the NJ DCA boundary layer. U.S. Treasury designation effective Jan 1, 2027 (SB0682).":kind==="oz2"?polygon.length+" third-party eligibility-reference "+tw+" displayed. This is NOT Treasury certification or a designated OZ 2 list.":
+        polygon.length+" OZ 1 reference "+tw+" displayed. Verify effective status using the official IRS tract list.","success");
+     layerStatus(kind,'On · '+polygon.length+(overview?' '+state+' overview tracts (approximate)':' detailed reference '+tw+' displayed in this view'));
      if(kind==='ozNJ')applyNJComparison(true);
      // No absence inference: the checked source/viewport, not a parcel-level tract membership determination.
    }catch(e){
