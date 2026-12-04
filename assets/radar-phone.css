@@ -222,3 +222,8 @@ body[data-radar-mode="simple"] #details .detail-heading .eyebrow{display:none}
 body[data-radar-mode="simple"] #details .detail-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 body[data-radar-mode="simple"] #details .detail-actions>a,body[data-radar-mode="simple"] #details .detail-actions>button{flex:1 1 auto;min-height:40px;padding:6px 10px;margin:0;font-size:.92em;text-align:center}
 body[data-radar-mode="simple"] #details>.v34-star,body[data-radar-mode="simple"] #details>#assembleSelect{min-height:40px;padding:6px 12px;margin:6px 6px 0 0}
+
+/* Dec 4 cleanup: helper and save messages wrap in full; the floating property card clears the map credit line. */
+body.radar-v34 #assistantStatus,body.radar-v34 #researchStatus{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important;height:auto!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere}
+body.map-expanded #details:not([hidden]){bottom:36px!important}
+@media(max-width:900px){body.map-expanded #details:not([hidden]){overflow:auto!important}}

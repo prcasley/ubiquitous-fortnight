@@ -3,6 +3,8 @@
   const $=id=>document.getElementById(id);
   function init(){
     const button=$('expandMap'),panel=$('mapPanel');if(!button||!panel)return;
+    /* Whenever the map's box changes size, for any reason, the map re-measures itself. */
+    try{const box=window.PublicRadarBridge.getMap()?.getContainer();let queued=0,lastWidth=box?.clientWidth||0;if(box&&window.ResizeObserver)new ResizeObserver(()=>{/* Width changes are what leave a grey band; height-only changes (a legend opening) are left alone. */if(Math.abs(box.clientWidth-lastWidth)<8)return;lastWidth=box.clientWidth;cancelAnimationFrame(queued);queued=requestAnimationFrame(()=>window.PublicRadarBridge.getMap()?.invalidateSize({pan:false}));}).observe(box);document.getElementById('mapPanel')?.addEventListener('transitionend',e=>{if(e.target.id==='mapPanel'&&/width|height|flex|grid|inset|left|right/.test(e.propertyName))window.PublicRadarBridge.getMap()?.invalidateSize({pan:false});});}catch{}
     function expand(value){document.body.classList.toggle('map-expanded',value);button.setAttribute('aria-expanded',String(value));button.textContent=value?'× Close map':'Expand map';for(const wait of [30,200,450])setTimeout(()=>window.PublicRadarBridge.getMap()?.invalidateSize({pan:false}),wait);if(!value)button.focus();}
     button.addEventListener('click',()=>expand(!document.body.classList.contains('map-expanded')));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('map-expanded'))expand(false);});
