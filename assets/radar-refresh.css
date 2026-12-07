@@ -1,0 +1,183 @@
+/* Capital Radar refresh: Dark Matte, sharpened. See DESIGN.md. Loads last. */
+html:has(body.radar-v34){color-scheme:dark;scrollbar-color:#3a3a42 transparent}
+body.radar-v34{--bg:#0b0b0c;--panel:#131315;--panel2:#1b1b1f;--raise:#232328;--line:#2a2a30;--navy:#0b0b0c;--ink:#fff;--muted:#c9cdd2;--accent:#2dd4bf;--accent-bg:#0f5f58;--accent-ink:#04201c;--ease:140ms cubic-bezier(.2,.7,.2,1);font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.radar-v34 *{scrollbar-width:thin;scrollbar-color:#3a3a42 transparent}
+body.radar-v34 :is(h1,h2,h3,h4){letter-spacing:-.01em;text-wrap:balance}
+
+/* Focus and motion */
+body.radar-v34 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important;border-radius:8px}
+body.radar-v34 :is(button,select,summary,.parcel-row,.detail-actions a,.agent-suggestions button){transition:background-color var(--ease),border-color var(--ease),transform var(--ease),opacity var(--ease);touch-action:manipulation}
+body.radar-v34 button:not(:disabled):active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){body.radar-v34 *{transition:none!important;animation:none!important}}
+
+/* Header and tabs */
+body.radar-v34 header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.v34-brand strong{letter-spacing:-.01em}
+body.radar-v34 .v34-nav button{border:0!important;border-radius:8px;background:transparent;color:var(--muted);position:relative}
+body.radar-v34 .v34-nav button:hover{background:var(--panel2);color:#fff}
+body.radar-v34 .v34-nav button[aria-current=page]{background:transparent!important;color:#fff!important}
+body.radar-v34 .v34-nav button[aria-current=page]::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
+body.radar-v34 .text-size-controls button,body.radar-v34 .radar-mode-toggle-btn{background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:8px}
+body.radar-v34 .v34-vault-pill{background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+body.radar-v34 :is(.text-size-controls button,.radar-mode-toggle-btn,.v34-vault-pill):hover{background:var(--raise)}
+
+/* Surfaces */
+body.radar-v34 .workspace-map-slot #mapPanel{background:var(--bg)}
+body.radar-v34 .v34-ask{background:var(--panel)!important;border:1px solid var(--line);border-radius:12px}
+body.radar-v34 #agentPrompt{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+body.radar-v34 #agentPrompt:focus{border-color:var(--accent)}
+body.radar-v34 #agentForm button[type=submit]{background:var(--accent);color:var(--accent-ink);border-radius:8px}
+body.radar-v34 #agentForm button[type=submit]:hover:not(:disabled){background:#5eead4}
+body.radar-v34 .agent-suggestions button{background:var(--panel2);border:1px solid var(--line)}
+body.radar-v34 .agent-suggestions button:hover{background:var(--raise);border-color:#3a3a42}
+body.radar-v34 .agent-log{background:transparent;border:0!important}
+body.radar-v34 :is(.v34-fold,#filterDrawer,#workspaceLayers){border-radius:12px;overflow:clip}
+body.radar-v34 :is(.v34-fold,#filterDrawer,#workspaceLayers)>summary{background:var(--panel);border-radius:12px;font-weight:700}
+body.radar-v34 :is(.v34-fold,#filterDrawer,#workspaceLayers)>summary:hover{background:var(--panel2)}
+body.radar-v34 :is(input,select,textarea){background:var(--bg);border-radius:8px}
+body.radar-v34 select{background-color:var(--panel2);color:#fff}
+
+/* One button system */
+body.radar-v34 :is(button.secondary,.secondary,.map-actions button,.map-actions select,.v34-table-wrap button,.v34-list-view button,.v34-star){background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff;text-decoration:none!important}
+body.radar-v34 :is(button.secondary,.secondary,.map-actions button,.v34-table-wrap button,.v34-list-view button,.v34-star):hover:not(:disabled){background:var(--raise);border-color:#3a3a42}
+body.radar-v34 :is(button.primary,.primary,.v34-dossier-lookup){background:var(--accent);color:var(--accent-ink)!important;border:0;border-radius:8px;font-weight:700}
+body.radar-v34 :is(button.primary,.primary,.v34-dossier-lookup):hover:not(:disabled){background:#5eead4}
+body.radar-v34 .map-actions [aria-pressed=true],body.radar-v34 .map-actions [aria-expanded=true]{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
+body.radar-v34 button:disabled{opacity:.55;cursor:not-allowed}
+
+/* Property rows and cards */
+body.radar-v34 .chat-property-card{border-radius:12px;border-color:var(--line)!important;background:var(--panel2)!important}
+body.radar-v34[data-radar-mode=simple] .chat-property-card>.parcel-row{border-radius:12px;cursor:pointer}
+body.radar-v34[data-radar-mode=simple] .chat-property-card[data-collapsed=true]:hover{transform:translateY(-2px);border-color:#3a3a42!important;background:var(--raise)!important}
+body.radar-v34[data-radar-mode=simple] .chat-property-card{transition:transform var(--ease),background-color var(--ease),border-color var(--ease)}
+body.radar-v34 .chat-property-card[data-collapsed=false]{box-shadow:inset 3px 0 0 var(--accent)}
+body.radar-v34 .executive-parcel{background:var(--panel2)!important;border-radius:12px}
+body.radar-v34 .executive-identity{background:var(--panel)!important;border:1px solid var(--line)!important;border-left:3px solid var(--accent)!important;border-radius:12px}
+body.radar-v34 .executive-identity strong{font-size:1.15em}
+body.radar-v34 .executive-parcel .executive-acreage{background:var(--panel);border:1px solid var(--line);border-radius:999px}
+body.radar-v34 .executive-oz{border-radius:999px}
+body.radar-v34 .executive-parcel a[href^='tel:']{background:var(--accent)!important;color:var(--accent-ink)!important;font-weight:700}
+body.radar-v34 .executive-parcel a[href^='mailto:']{background:var(--panel)!important;border:1px solid var(--line);color:#fff!important}
+body.radar-v34 .executive-parcel .executive-contact-actions :is(a,button){background:var(--panel);border-radius:8px;text-decoration:none}
+body.radar-v34 .executive-parcel .executive-contact-actions :is(a,button):hover{background:var(--raise)}
+.v34-dossier{border-color:var(--line);border-radius:12px;background:var(--panel)}
+
+/* Right-hand property panel */
+body.radar-v34 .v34-detail-col{background:var(--panel)}
+body.radar-v34 #details .detail-actions :is(a,button),body.radar-v34 #details>#assembleSelect{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff!important;text-decoration:none!important;font-weight:600}
+body.radar-v34 #details .detail-actions :is(a,button):hover,body.radar-v34 #details>#assembleSelect:hover{background:var(--raise)}
+body.radar-v34 #details .executive-facts a:not([href^='tel:']):not([href^='mailto:']){text-underline-offset:3px}
+body.radar-v34[data-radar-mode=simple] #details .detail-heading{top:6px;right:18px}
+body.radar-v34 #closeDetail{width:36px;height:36px;min-height:36px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:#fff;display:grid;place-items:center;padding:0;line-height:1}
+body.radar-v34 #closeDetail:hover{background:var(--raise)}
+.v34-detail-empty h2{font-size:1.2em}
+
+/* Numbers and tables */
+.v34-kpis>div{border-radius:12px;background:var(--panel2)}
+.v34-kpis strong{font-size:1.9em;letter-spacing:-.02em}
+.v34-table-wrap{border-radius:12px;overflow-x:auto}
+body.radar-v34 .v34-table-wrap table{table-layout:auto;width:100%;min-width:640px}
+body.radar-v34 .v34-table-wrap th{font-size:.78em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel)!important;white-space:nowrap}
+body.radar-v34 .v34-table-wrap :is(th,td){overflow-wrap:normal;word-break:normal;hyphens:manual;padding:12px;vertical-align:top}
+body.radar-v34 .v34-table-wrap td:first-child{min-width:190px}
+body.radar-v34 .v34-table-wrap td:nth-child(2){min-width:170px}
+body.radar-v34 .v34-table-wrap td:nth-child(3){min-width:240px}
+body.radar-v34 .v34-table-wrap td button{overflow-wrap:normal;word-break:normal;white-space:normal}
+body.radar-v34 .v34-table-wrap tbody tr:hover td{background:var(--panel2)}
+
+/* Tract-scan results in Data & Export: dark cards with readable text */
+body.radar-v34 .oz-inventory-grid article,body.radar-v34 #ozInventoryResults :is(article,.chat-property-card,.executive-parcel){background:var(--panel2)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:12px}
+body.radar-v34 #ozInventoryResults :is(h2,h3,h4,p,span,strong,dt,dd,li,summary,small,div){color:#fff}
+body.radar-v34 #ozInventoryResults :is(.muted,small){color:var(--muted)!important}
+
+/* Acquisition candidates: labels stay whole words at large text sizes */
+body.radar-v34 .acquisition-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+body.radar-v34 .acquisition-controls fieldset{border-color:var(--line);border-radius:12px;min-width:0}
+body.radar-v34 .acquisition-controls label{display:grid;grid-template-columns:1fr;gap:4px;align-items:start;overflow-wrap:normal;word-break:normal}
+body.radar-v34 .acquisition-controls input[type=number]{width:100%;min-width:0}
+body.radar-v34 .acquisition-column,body.radar-v34 .acquisition-controls legend{overflow-wrap:normal;word-break:normal}
+body.radar-v34 .acquisition-card{background:var(--panel2);border-color:var(--line);border-radius:12px}
+
+/* Expanded map: the floating property panel clears the map credit line */
+body.radar-v34.map-expanded .v34-detail-col{bottom:36px!important;max-height:calc(100dvh - 36px - 72px);border:1px solid var(--line);border-radius:12px;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 32px #000a}
+body.radar-v34 .leaflet-bar a{background:var(--panel)!important;border-color:var(--line)!important}
+body.radar-v34 .leaflet-bar a:hover{background:var(--raise)!important}
+body.radar-v34 .leaflet-control-attribution{background:#0b0b0ccc!important}
+body.radar-v34 .oz-legend,body.radar-v34 .map-research-note,body.radar-v34 .research-notice,body.radar-v34 .map-banner{background:var(--panel)!important;border-color:var(--line)!important;border-radius:12px}
+
+/* Entry screen */
+html #accessGate{background:radial-gradient(900px 520px at 50% 38%,#0f2a27 0,#0b0b0c 62%)}
+html #accessGate form{width:min(100%,400px);background:#131315;border:1px solid #2a2a30;border-radius:16px;padding:28px;box-shadow:0 24px 64px #000c}
+html #accessGate h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+html #accessGate input{background:#0b0b0c;color:#fff;border:1px solid #2a2a30;border-radius:8px;padding:12px 14px}
+html #accessGate input:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px;border-color:#2dd4bf}
+html #accessGate button{background:#2dd4bf;color:#04201c;border-radius:8px;transition:background-color 140ms ease-out,transform 140ms ease-out}
+html #accessGate button:hover:not(:disabled){background:#5eead4}
+html #accessGate button:active:not(:disabled){transform:translateY(1px)}
+
+/* Second pass: remaining tinted surfaces move onto the neutral scale */
+body.radar-v34 .agent-message.bot,body.radar-v34 .agent-message.bot.chat-properties{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px;color:#fff!important}
+body.radar-v34 .agent-message.user{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:12px;color:#fff!important}
+body.radar-v34 .agent-message :is(p,span,strong,h3,h4,li){color:#fff}
+body.radar-v34 #assistantStatus{background:transparent!important;color:var(--muted)!important}
+body.radar-v34[data-radar-mode=simple] .chat-property-card>.parcel-row{background:var(--panel2);border:1px solid var(--line);border-left:3px solid #3a3a42}
+body.radar-v34[data-radar-mode=simple] .chat-property-card>.parcel-row[data-lead=yes]{border-left-color:var(--accent)}
+body.radar-v34[data-radar-mode=simple] .chat-property-card>.parcel-row:hover{background:var(--raise)}
+body.radar-v34 button:not([class]):not([id]),body.radar-v34 .v34-tract-coverage{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff}
+body.radar-v34 .executive-call{background:var(--accent)!important;color:var(--accent-ink)!important;border:0!important;border-radius:8px;font-weight:700}
+body.radar-v34 .executive-call:hover{background:#5eead4!important}
+body.radar-v34 :is(.property-picture,.owner-line,.chat-owner-observation,.detail-owner){background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px;color:#fff!important}
+body.radar-v34 a.property-picture,body.radar-v34 .chat-property-card a:not([href^='tel:']):not([href^='mailto:']){text-decoration:none}
+body.radar-v34 .chat-property-card a:not([href^='tel:']):not([href^='mailto:']):hover{background:var(--raise)!important}
+body.radar-v34 .scan-status{border-radius:12px;background:var(--panel)!important;border-color:var(--line)!important}
+body.radar-v34 .scan-status.success{background:var(--panel)!important;border-color:var(--line)!important;box-shadow:inset 3px 0 0 #22c55e}
+body.radar-v34 .scan-status.warning{background:var(--panel)!important;border-color:var(--line)!important;box-shadow:inset 3px 0 0 #f59e0b}
+body.radar-v34 .scan-status.danger{background:var(--panel)!important;border-color:var(--line)!important;box-shadow:inset 3px 0 0 #f43f5e}
+body.radar-v34 .map-wrap{background:var(--bg)}
+body.radar-v34 .property-play-shortcuts .property-play-start{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+body.radar-v34 .executive-parcel :is(.executive-technical,.card-source-box)>summary{text-decoration:none}
+body.radar-v34 #details summary{text-decoration:none!important}
+
+/* Tabs stay plain text whatever generic button rules say */
+body.radar-v34 .v34-nav button{background:transparent!important;border:0!important}
+body.radar-v34 .v34-nav button:hover{background:var(--panel2)!important}
+
+/* Ownership table: in a narrow column each property becomes a stacked card, so no word is ever split and nothing scrolls sideways */
+.v34-table-wrap{container-type:inline-size}
+@container (max-width:620px){
+  body.radar-v34 .v34-table-wrap table{min-width:0;display:block}
+  body.radar-v34 .v34-table-wrap thead{display:none}
+  body.radar-v34 .v34-table-wrap :is(tbody,tr,td){display:block;min-width:0!important}
+  body.radar-v34 .v34-table-wrap tr{padding:12px;border-bottom:1px solid var(--line)}
+  body.radar-v34 .v34-table-wrap tr:last-child{border-bottom:0}
+  body.radar-v34 .v34-table-wrap td{border:0!important;padding:0 0 8px}
+  body.radar-v34 .v34-table-wrap td:last-child{padding-bottom:0}
+  body.radar-v34 .v34-table-wrap td:nth-child(2)::before{content:'Company / owner';display:block;font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  body.radar-v34 .v34-table-wrap td:nth-child(3)::before{content:'Contact';display:block;font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  body.radar-v34 .v34-table-wrap td button{width:100%;text-align:left;font-weight:700}
+}
+
+/* Phone and tablet sheet controls */
+body.radar-v34 .workspace-sheet{background:var(--bg)!important;border-color:var(--line)!important}
+body.radar-v34 .workspace-sheet-controls button{background:var(--panel2)!important;border-color:var(--line)!important;border-radius:8px;color:#fff!important}
+body.radar-v34 .workspace-sheet-controls button:is([aria-pressed=true],[aria-selected=true],.active){background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+
+/* Small phones: keep the search actions on one line so the first screen fits */
+@media (max-width:360px){body.radar-v34 #agentForm button{padding-inline:4px!important;white-space:nowrap!important;letter-spacing:0;font-size:14px!important}}
+@media (max-width:360px){body.radar-v34 .radar-agent .agent-top h2{font-size:16px!important;line-height:1.2!important;white-space:nowrap;margin-bottom:6px!important}}
+@media (max-width:360px){body.radar-v34 .radar-agent{padding-top:8px!important}body.radar-v34 .radar-agent .agent-top{margin-bottom:4px!important}body.radar-v34 .property-play-shortcuts{gap:4px!important;margin-top:2px!important}body.radar-v34 #agentPrompt{min-height:44px!important;height:44px!important}}
+
+body.radar-v34 .property-play-shortcuts button:not(.property-play-start){background:var(--panel2)!important;border-color:var(--line)!important;color:#fff!important}
+
+/* Phone and tablet: the property panel stays inside the map and above the map credit line */
+@media (max-width:1024px){body.radar-v34:not(.map-expanded) .v34-detail-col{bottom:28px!important;height:auto!important;max-height:none!important;overflow-y:auto!important}}
+
+/* Interface-guideline audit fixes */
+body.radar-v34 :is(h1,h2,h3){text-wrap:balance}
+body.radar-v34 :is(.v34-kpi,.v34-kpis,.research-row,td){font-variant-numeric:tabular-nums}
+body.radar-v34 select{background-color:var(--panel2);color:#fff}
+body.radar-v34 :is(.v34-detail-col,#workspaceDrawer,.workspace-sheet){overscroll-behavior:contain}
+
+/* Phone: the map legend never rises over the map toolbar */
+@media (max-width:700px){body.radar-v34:not(.map-expanded) .oz-legend{max-height:min(12dvh,56px)!important;overflow-y:auto}}
+@media (max-width:700px){body.radar-v34 #mapPanel .panel-head{position:relative;z-index:1002}body.radar-v34 #mapPanel .map-actions button{padding-inline:6px!important;letter-spacing:0}}
