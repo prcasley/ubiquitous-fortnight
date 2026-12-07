@@ -17,7 +17,7 @@ try:
   check('reference sections are not stacked in Find',page.evaluate("[...document.querySelectorAll('#workspace-mode-scan>.v34-data-item')].every(e=>e.getClientRects().length===0)") and page.locator('#workspace-mode-scan>.v34-data-item').count()>=8)
   check('Find fits the panel without a long scroll',page.evaluate("(()=>{const d=document.getElementById('workspaceDrawer');return d.scrollHeight<=d.clientHeight+40})()"))
   page.evaluate("window.__asked=[];document.getElementById('agentForm').addEventListener('submit',()=>window.__asked.push(document.getElementById('agentPrompt').value),true)")
-  page.locator('.agent-suggestions button',has_text='Outdoor storage').click();check('a chip searches the chosen area in plain language',page.evaluate('window.__asked[0]')=='outdoor storage in Edison, NJ')
+  page.locator('.agent-suggestions button',has_text='Outdoor storage').click();check('a chip searches the chosen area in plain language',page.evaluate('window.__asked[0]')=='outdoor storage in Perth Amboy, NJ')
   page.locator('#filterDrawer > summary').click();check('area scan and filters share one drawer',page.evaluate(VISIBLE,'executiveMarket') and not page.evaluate(VISIBLE,'scanButton') and page.locator('#v34Fold-executiveScan').count()==0)
   page.locator('#publicParcelFilters > summary').click()
   check('additional public parcel controls stay available',page.evaluate(VISIBLE,'scanButton'))

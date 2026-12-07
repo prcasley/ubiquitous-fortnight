@@ -390,6 +390,13 @@ def network(route):
             if not nj and not fdor:props['OBJECTID_1']=i
             if nj: props['YR_CONSTR']=1974 if i%2==0 else 0
             geometry = parcel_polygon(-74.363,40.527,acres) if nj else parcel_polygon(-80.13,26.72,acres)
+            # The default area is Perth Amboy: a New Jersey search box that does not reach the Edison fixture point gets its parcels at its own centre.
+            if nj:
+                try:
+                    box=json.loads(params.get('geometry',['{}'])[0])
+                    if all(k in box for k in ('xmin','xmax','ymin','ymax')) and abs(box['xmin'])<180 and not (box['xmin']<=-74.363<=box['xmax'] and box['ymin']<=40.527<=box['ymax']) and 39<box['ymin']<42:
+                        geometry=parcel_polygon((box['xmin']+box['xmax'])/2,(box['ymin']+box['ymax'])/2,acres)
+                except (ValueError,TypeError):pass
             if mode.get('persona'):
                 lon,lat=mode.get('fixtureCenter',(-74.363,40.527));geometry=parcel_polygon(lon,lat,acres)
             if nj and mode.get('njNomCase'):geometry=parcel_polygon(-74.17+i*.01,40.735,acres)

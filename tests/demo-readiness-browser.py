@@ -15,10 +15,10 @@ try:
   # Desktop, simple view (what a first-time visitor sees).
   page=browser.new_page(viewport={'width':1366,'height':787});page.add_init_script(SIMPLE);page.route('**/*',network);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(base);unlock(page);page.wait_for_function('!!window.RadarArchive&&document.body.classList.contains("radar-v34")');page.wait_for_timeout(900)
-  check('the map opens on the market named in the menu',page.locator('#market').input_value()=='njcentral' and page.evaluate("(()=>{const m=PublicRadarBridge.getMap(),c=m.getCenter();return Math.abs(c.lat-40.527)<0.05&&Math.abs(c.lng+74.363)<0.05&&m.getZoom()===12})()"))
+  check('the map opens on the market named in the menu',page.locator('#market').input_value()=='njcentral' and page.evaluate("(()=>{const m=PublicRadarBridge.getMap(),c=m.getCenter();return Math.abs(c.lat-40.5068)<0.05&&Math.abs(c.lng+74.2654)<0.05&&m.getZoom()===13})()"))
   check('simple view does not show an empty Parcel results panel',page.evaluate("document.querySelector('section[aria-label=\"Parcel search results\"]').getClientRects().length===0"))
   page.evaluate(WATCH);external_requests.clear();queries.clear()
-  check('the search box starts empty with an example as placeholder',page.locator('#agentPrompt').input_value()=='' and 'Edison' in page.locator('#agentPrompt').get_attribute('placeholder'))
+  check('the search box starts empty with an example as placeholder',page.locator('#agentPrompt').input_value()=='' and 'Perth Amboy' in page.locator('#agentPrompt').get_attribute('placeholder'))
   page.locator('#agentForm [type=submit]').click();idle(page)
   log=page.locator('#agentLog').inner_text()
   check('clicking Find with an empty box runs the example and says so','The search box was empty, so I ran the example' in log and page.evaluate('PublicRadarBridge.getSearch()?.state')=='NJ')

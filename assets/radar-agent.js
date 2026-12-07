@@ -651,7 +651,7 @@
    async function submitPlain(raw){
      const box=$("agentPrompt");
      // The grey example in an empty box reads as filled in, so pressing the button runs that example instead of doing nothing.
-     if(!clean(raw||'')){if(busy)return;raw=box.placeholder||'Industrial 5+ acres in Edison, NJ';putMessage('The search box was empty, so I ran the example: “'+raw+'”. Type your own town, size or property type any time.');}
+     if(!clean(raw||'')){if(busy)return;raw=box.placeholder||'Industrial 5+ acres in Perth Amboy, NJ';putMessage('The search box was empty, so I ran the example: “'+raw+'”. Type your own town, size or property type any time.');}
      box.value='';box.focus();
      // Outcome rule: every message ends in an action that says how it was read, a question with choices,
      // or an honest "can't do that". The safety net below guarantees the chat is never silent.

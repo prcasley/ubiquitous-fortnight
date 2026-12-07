@@ -12,7 +12,7 @@ try:
   page.fill('#accessPassword','wrong');page.click('#accessForm button');page.wait_for_function('document.getElementById("accessError").textContent.length>0');check('wrong password keeps screen locked','not recognized' in page.locator('#accessError').inner_text() and not page.locator('.shell').is_visible())
   unlock(page);check('requested password reveals the app',page.locator('.shell').is_visible())
   page.locator('#filterDrawer > summary').click()
-  check('fresh NJ source starts executive area in Edison without location access',page.input_value('#executiveMarket')=='edison' and page.input_value('#stateSelect')=='NJ' and 'Starting area: Edison NJ' in page.locator('#executiveScanStatus').inner_text())
+  check('fresh NJ source starts executive area in Perth Amboy without location access',page.input_value('#executiveMarket')=='perthamboy' and page.input_value('#stateSelect')=='NJ' and 'Starting area: Perth Amboy NJ' in page.locator('#executiveScanStatus').inner_text())
   page.select_option('#executiveMarket','palmarea');page.reload();unlock(page)
   check('saved Florida choice restores actual area, source and county',page.input_value('#executiveMarket')=='palmarea' and page.input_value('#stateSelect')=='FL' and page.input_value('#countySelect')=='PalmBeach' and page.evaluate('Math.abs(PublicRadarBridge.getSearchCenter().lon+80.0956)<.001') and page.input_value('#executiveRadius')=='8')
   page.select_option('#executiveMarket','edison');page.reload();unlock(page)
