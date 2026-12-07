@@ -180,3 +180,4 @@ body.radar-v34 :is(.v34-detail-col,#workspaceDrawer,.workspace-sheet){overscroll
 
 /* Phone: the map legend never rises over the map toolbar */
 @media (max-width:700px){body.radar-v34:not(.map-expanded) .oz-legend{max-height:min(12dvh,56px)!important;overflow-y:auto}}
+@media (max-width:700px){body.radar-v34 #mapPanel .panel-head{position:relative;z-index:1002}body.radar-v34 #mapPanel .map-actions button{padding-inline:6px!important;letter-spacing:0}}
