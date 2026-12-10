@@ -181,3 +181,21 @@ body.radar-v34 :is(.v34-detail-col,#workspaceDrawer,.workspace-sheet){overscroll
 /* Phone: the map legend never rises over the map toolbar */
 @media (max-width:700px){body.radar-v34:not(.map-expanded) .oz-legend{max-height:min(12dvh,56px)!important;overflow-y:auto}}
 @media (max-width:700px){body.radar-v34 #mapPanel .panel-head{position:relative;z-index:1002}body.radar-v34 #mapPanel .map-actions button{padding-inline:6px!important;letter-spacing:0}}
+
+/* Collapsible side panels (desktop): slim handles on the map edges */
+body.radar-v34 .v34-panel-handle{display:none}
+@media (min-width:901px){
+ body.radar-v34 .v34-panel-handle{display:grid;place-items:center;position:absolute;top:50%;z-index:1100;width:26px;height:72px;margin-top:-36px;padding:0!important;min-height:0!important;background:var(--panel)!important;color:#fff!important;border:1px solid var(--line)!important;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+ body.radar-v34 .v34-panel-handle:hover{background:var(--raise)!important;border-color:var(--accent)!important}
+ body.radar-v34 .v34-panel-handle-left{left:0;border-left:0!important;border-radius:0 10px 10px 0!important}
+ body.radar-v34 .v34-panel-handle-right{right:380px;border-right:0!important;border-radius:10px 0 0 10px!important}
+ body.radar-v34.v34-right-collapsed .v34-panel-handle-right{right:0}
+ body.radar-v34.v34-left-collapsed:not(.map-expanded) .radar-split{grid-template-columns:0 minmax(0,1fr)!important}
+ body.radar-v34.v34-left-collapsed:not(.map-expanded) #workspaceSheet{display:none!important}
+ body.radar-v34.map-expanded .v34-panel-handle{display:none}
+}
+@media (min-width:1101px){
+ body.radar-v34.v34-right-collapsed:not(.map-expanded) .workspace-map-slot .map-column{grid-template-columns:minmax(0,1fr)!important}
+ body.radar-v34.v34-right-collapsed:not(.map-expanded) .v34-detail-col{display:none!important}
+}
+@media (max-width:1100px){body.radar-v34 .v34-panel-handle-right{display:none!important}}

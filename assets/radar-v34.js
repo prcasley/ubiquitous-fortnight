@@ -106,8 +106,8 @@
   const agent=document.querySelector('.radar-agent');agent.classList.add('v34-ask');
   const chips=document.querySelector('.agent-suggestions');chips.replaceChildren();
   // Quick chips search the area chosen in the filter drawer; each sends a plain-language request the search already understands.
-  const AREAS={palm:'West Palm Beach, FL',palmarea:'Riviera Beach, FL',delray:'Delray Beach, FL',newark:'Newark, NJ',secaucus:'Secaucus, NJ',northbergen:'North Bergen, NJ',edison:'Edison, NJ'};
-  const area=()=>AREAS[$('executiveMarket')?.value]||'Edison, NJ',chipLabel=make('span',null,'v34-chip-area');chips.append(chipLabel);
+  const AREAS={palm:'West Palm Beach, FL',palmarea:'Riviera Beach, FL',delray:'Delray Beach, FL',newark:'Newark, NJ',secaucus:'Secaucus, NJ',northbergen:'North Bergen, NJ',edison:'Edison, NJ',perthamboy:'Perth Amboy, NJ'};
+  const area=()=>AREAS[$('executiveMarket')?.value]||'Perth Amboy, NJ',chipLabel=make('span',null,'v34-chip-area');chips.append(chipLabel);
   const chipArea=()=>{chipLabel.textContent='Quick search · '+area();};chipArea();/* A newly selected property shows from its title, not from where the last one was scrolled to. */document.addEventListener('radar:parcel-selected',()=>{const side=document.querySelector('.v34-detail-col');if(side)side.scrollTop=0;});document.addEventListener('radar:scan-complete',()=>{const place=($('placeInput')?.value||'').trim();chipLabel.textContent='Quick search · '+(place||area());});$('executiveMarket')?.addEventListener('change',chipArea);
   for(const [label,q] of [['Warehouse',a=>'warehouses in '+a],['Outdoor storage',a=>'outdoor storage in '+a],['Designated OZ 2.0',a=>'industrial properties in opportunity zones in '+a]]){const b=make('button',label);b.type='button';b.onclick=()=>{$('agentPrompt').value=q(area());$('agentForm').requestSubmit();};chips.append(b);}
   const coverageLink=make('button','NJ tract coverage','v34-tract-coverage');

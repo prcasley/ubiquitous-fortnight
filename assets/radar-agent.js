@@ -388,6 +388,13 @@
  }
  async function ask(raw,options={}){
    let intent=options.intent?{...options.intent}:parseIntent(raw);if(!intent.q)return;
+   // A request that names only a state ("a property in New Jersey") has no town to look up. Start in that state's
+   // default area and say so, instead of sending the state name plus filler words to the address lookup.
+   if(intent.location&&intent.state&&!intent.recognizedPlace&&!intent.streetAddress&&!intent.nearMe&&!intent.county&&!intent.countyLabel&&!/\bcount(?:y|ies)\b|\d/i.test(intent.location)){
+     const rest=intent.location.replace(/\b(?:new jersey|florida|pennsylvania|nj|fl|pa)\b/gi,' ').replace(/\b(?:hello|hi|hey|please|find|show|get|give|me|us|i|we|want|need|would|like|looking|look|to|buy|acquire|purchase|for|a|an|the|some|any|something|anything|somewhere|anywhere|good|great|nice|property|properties|site|sites|land|parcel|parcels|deal|deals|opportunity|opportunities|in|of|state|whole|entire|all|across)\b/gi,' ').replace(/[^a-z]/gi,'');
+     if(!rest){const start={NJ:'Perth Amboy, NJ',FL:'West Palm Beach, FL',PA:'Allentown, PA'}[intent.state],name={NJ:'New Jersey',FL:'Florida',PA:'Pennsylvania'}[intent.state];
+       if(start){intent.location=start;intent.search=true;intent.stateStart=name+" is a whole state, so I'm starting in "+start+". Name a town or county to search somewhere else.";}}
+   }
    if(busy){putMessage("A public-source search is already in progress. Finish it before submitting another request.");return;}
    if(voiceTimer){clearTimeout(voiceTimer);voiceTimer=null;document.getElementById('voicePreview')?.remove();}
    if(/^(help|what can you do|how do I find land)[?!.]*$/i.test(intent.q)){putMessage(raw,'user');chips('Try one of these public-data searches. You can change the town, acreage or property type.',examples.map(x=>[x,x]));return;}
@@ -500,6 +507,7 @@
        putMessage("GPS centered in "+state+". County has not been independently identified, so this request searches the supported public source within your radius.");
      }
      if(intent.location&&!countywide){
+       if(intent.stateStart)putMessage(intent.stateStart);
        $("placeInput").value=intent.location+(!stateFrom(intent.location)&&intent.state?", "+intent.state:"");
        const located=await bridge().findPlace({address:!!intent.streetAddress,expectedState:intent.state,fallback:intent.streetAddress&&(intent.recognizedPlace||intent.addressCity)&&!/county/i.test(intent.recognizedPlace||intent.addressCity)?(intent.recognizedPlace||intent.addressCity)+', '+state:null});
        if(located!==true){
@@ -651,7 +659,7 @@
    async function submitPlain(raw){
      const box=$("agentPrompt");
      // The grey example in an empty box reads as filled in, so pressing the button runs that example instead of doing nothing.
-     if(!clean(raw||'')){if(busy)return;raw=box.placeholder||'Industrial 5+ acres in Edison, NJ';putMessage('The search box was empty, so I ran the example: “'+raw+'”. Type your own town, size or property type any time.');}
+     if(!clean(raw||'')){if(busy)return;raw=box.placeholder||'Industrial 5+ acres in Perth Amboy, NJ';putMessage('The search box was empty, so I ran the example: “'+raw+'”. Type your own town, size or property type any time.');}
      box.value='';box.focus();
      // Outcome rule: every message ends in an action that says how it was read, a question with choices,
      // or an honest "can't do that". The safety net below guarantees the chat is never silent.
