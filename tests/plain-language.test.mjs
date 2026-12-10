@@ -64,8 +64,8 @@ test('pasted broker email: the address is pulled out and the unverifiable claims
 });
 
 test('statewide and out-of-coverage requests are explained, not guessed',()=>{
- assert.match(n('cold storage over 100000 sf in New Jersey').answer,/Statewide searches are not available/);
- assert.match(n('industrial anywhere in Florida').answer,/Statewide/);
+ {const r=n('cold storage over 100000 sf in New Jersey');assert.match(r.text,/in Perth Amboy, NJ$/);assert.match(r.notes.join(' '),/whole state/);}
+ assert.match(n('industrial anywhere in Florida').text,/in West Palm Beach, FL$/);
  for(const q of ['Edison NY industrial','edison ny industrial'])assert.match(n(q).answer,/can't search ny/i,q);
  assert.deepEqual(n('Edison NY industrial').choices,[['Search Edison, NJ','Edison NJ industrial']]);
  assert.equal(n('industrial near 100 New York Ave Newark NJ').answer,null,'New York Avenue is a street, not a state');
