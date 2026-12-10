@@ -44,7 +44,7 @@ try:
   log=say(page,'Block 7 Lot 2 Edison NJ');check('NJ block and lot resolve to the published address','Block 7 Lot 2 in Edison Twp is published at 25 Synthetic Way, Edison, NJ' in log)
   log=say(page,'Block 999 Lot 1 Edison NJ');check('unknown block/lot is reported, not guessed','has no Block 999 Lot 1' in log)
   log=say(page,'PCN 00-42-43-27-05-006-4201');check('Palm Beach PCN resolves to its address','published at 7777 Southern Blvd, West Palm Beach, FL' in log)
-  log=say(page,'cold storage over 100000 sf in New Jersey');check('statewide request is explained','Statewide searches are not available' in log)
+  log=say(page,'cold storage over 100000 sf in New Jersey');check('statewide request starts in the default area and says so','New Jersey is a whole state' in log and 'Perth Amboy, NJ' in log)
   log=say(page,'any dirt over 20 acres in Monmouth');check('county without "County" stays in NJ and reads dirt as vacant','Monmouth County, NJ' in log and 'vacant land' in log and ' OR.' not in log)
   log=say(page,'https://maps.app.goo.gl/AbCdEf123');check('short map links ask for the address','Paste the street address' in log)
   log=say(page,'');check('empty send does nothing harmful',not errors)

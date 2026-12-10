@@ -148,7 +148,11 @@
 
   // 6. Statewide-only requests.
   if(/\b(?:in|across|throughout|anywhere in|all of)\s+(?:the state of\s+)?(new jersey|n\.?j\.?|florida|fl|pennsylvania|pa)[.!?]?\s*$/i.test(text)&&(TYPE_WORD.test(text)||/\b(acres?|sf|sq|square|storage|land|dirt|sites?|parcels?|properties|warehouse|terminal|ios|flex)\b/i.test(text))&&!/\b(who|own|owner|lease|sale|sold|comps?|price)\b/i.test(text)&&!/\b(county|[A-Z][a-z]+,\s*(?:NJ|FL|PA))\b/.test(text)&&!STREET.test(text)){
-   out.answer='Statewide searches are not available; they would return tens of thousands of parcels. Name a town, county or address, for example "industrial over 10 acres in Middlesex County NJ" or "industrial near Exit 8A on the NJ Turnpike".';return out;
+   // A whole state is too large to scan, so start in that state's default area and say so.
+   const stateRx=/\b(?:in|across|throughout|anywhere in|all of)\s+(?:the state of\s+)?(new jersey|n\.?j\.?|florida|fl|pennsylvania|pa)[.!?]?\s*$/i,word=text.match(stateRx)[1].toLowerCase();
+   const code=/^n/.test(word)?'NJ':/^f/.test(word)?'FL':'PA',start={NJ:'Perth Amboy, NJ',FL:'West Palm Beach, FL',PA:'Allentown, PA'}[code],name={NJ:'New Jersey',FL:'Florida',PA:'Pennsylvania'}[code];
+   out.text=tidy(text.replace(stateRx,'in '+start));out.changed=true;out.stateStart=true;
+   notes.push(name+" is a whole state, so I'm starting in "+start+'. Name a town or county to search somewhere else.');return out;
   }
 
   // 6b. Several towns at once: ask which first instead of searching a nonsense place name.

@@ -390,8 +390,9 @@
    let intent=options.intent?{...options.intent}:parseIntent(raw);if(!intent.q)return;
    // A request that names only a state ("a property in New Jersey") has no town to look up. Start in that state's
    // default area and say so, instead of sending the state name plus filler words to the address lookup.
-   if(intent.location&&intent.state&&!intent.recognizedPlace&&!intent.streetAddress&&!intent.nearMe&&!intent.county&&!intent.countyLabel&&!/\bcount(?:y|ies)\b|\d/i.test(intent.location)){
-     const rest=intent.location.replace(/\b(?:new jersey|florida|pennsylvania|nj|fl|pa)\b/gi,' ').replace(/\b(?:hello|hi|hey|please|find|show|get|give|me|us|i|we|want|need|would|like|looking|look|to|buy|acquire|purchase|for|a|an|the|some|any|something|anything|somewhere|anywhere|good|great|nice|property|properties|site|sites|land|parcel|parcels|deal|deals|opportunity|opportunities|in|of|state|whole|entire|all|across)\b/gi,' ').replace(/[^a-z]/gi,'');
+   if(intent.state&&!options.restore&&!options.replay&&(intent.location||(!history.length&&!pendingSearch&&!intent.places?.length&&!intent.questionOwnership&&!intent.questionOZ&&stateFrom(intent.q)))&&!intent.recognizedPlace&&!intent.streetAddress&&!intent.nearMe&&!intent.county&&!intent.countyLabel&&!/\bcount(?:y|ies)\b/i.test(intent.q)&&!/\bcount(?:y|ies)\b|\d/i.test(intent.location||'')){
+     const stop=new Set('hello hi hey please thanks thank you find show get give tell me us my our i im we you can could would should will do does what where which is are there any some something anything somewhere anywhere want wants need needs like looking look search searching hunt hunting to buy buying acquire acquiring acquisition acquisitions purchase purchasing invest investing for a an the this that good great nice best top new available sale property properties site sites land lot lots parcel parcels deal deals target targets opportunity opportunities option options listing listings building buildings place places real estate in of on at state whole entire all across around within near and or with from have has got lets let see'.split(' '));
+     const rest=(intent.location||'').replace(/\b(?:new jersey|florida|pennsylvania|n\.?j\.?|fl|pa)\b/gi,' ').toLowerCase().replace(/[’']/g,'').split(/[^a-z]+/).filter(w=>w.length>2&&!stop.has(w)).join('');
      if(!rest){const start={NJ:'Perth Amboy, NJ',FL:'West Palm Beach, FL',PA:'Allentown, PA'}[intent.state],name={NJ:'New Jersey',FL:'Florida',PA:'Pennsylvania'}[intent.state];
        if(start){intent.location=start;intent.search=true;intent.stateStart=name+" is a whole state, so I'm starting in "+start+". Name a town or county to search somewhere else.";}}
    }
@@ -511,6 +512,9 @@
        $("placeInput").value=intent.location+(!stateFrom(intent.location)&&intent.state?", "+intent.state:"");
        const located=await bridge().findPlace({address:!!intent.streetAddress,expectedState:intent.state,fallback:intent.streetAddress&&(intent.recognizedPlace||intent.addressCity)&&!/county/i.test(intent.recognizedPlace||intent.addressCity)?(intent.recognizedPlace||intent.addressCity)+', '+state:null});
        if(located!==true){
+         const start=!intent.streetAddress&&!intent.recognizedPlace&&{NJ:'Perth Amboy, NJ',FL:'West Palm Beach, FL',PA:'Allentown, PA'}[intent.state||stateFrom(intent.q)];
+         // No dead end: when the place could not be found but the state is known, offer that state's default area in one tap.
+         if(start){chips((bridge().getStatus()?.message||"Location lookup failed")+" No parcel scan was run at a guessed location. Name a town or county, or start in "+start+'.',[['Search '+start,(intent.type||'industrial')+' in '+start]]);return;}
          putMessage((bridge().getStatus()?.message||"Location lookup failed")+" No parcel scan was run at a guessed location.");return;
        }
        state=$("stateSelect").value;locationKnown=true;
